@@ -278,6 +278,7 @@ func (s *Server) forwardAsSent(ctx context.Context, p provider.Provider, to prov
 	}
 	sentUp(ctx, len(body), len(body))
 	res, err := p.Do(s.client, saidBody(p, req, body))
+	observeLiveUpstream(ctx, string(to), res)
 	return gotDown(ctx, res), err
 }
 

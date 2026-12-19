@@ -1,0 +1,28 @@
+/* Optional skins override tokens only; original layout/scroll/gesture code stays. */
+/* Content -> native window -> viewport vh -> content was an unstable loop.
+   Both intrinsic measurement limits use the same screen-based packing cap.
+   The endpoint inline vh preference is represented by --lp-ep-fraction. */
+.live-panel-body:not(.no-ball) .live-panel-tool-args{max-height:calc(var(--lp-layout-height,900px) * .2 - 24px)}
+.live-panel-body:not(.no-ball) .lp-ep-list{max-height:calc(var(--lp-layout-height,900px) * var(--lp-ep-fraction,.3))!important}
+:root[data-skin="magpie"] {
+  --root-bg:#f4f4f6;--panel-bg:#fff;--panel-alt:#f9f9fb;--hairline:#e3e3e8;
+  --text-primary:#1c1c21;--text-secondary:#4b4b53;--text-muted:#85858d;
+  --card-bg:var(--panel-bg);--card-border:var(--hairline);--card-shadow:0 1px 2px #14161e0a;
+  --text-success:#189a58;--text-error:#d64545;--radius-lg:12px;
+}
+:root[data-skin="magpie"][data-theme="dark"] {
+  --root-bg:#1a1a1e;--panel-bg:#232327;--panel-alt:#1f1f23;--hairline:#333339;
+  --text-primary:#ededf1;--text-secondary:#b9b9c1;--text-muted:#8b8b94;
+  --text-success:#6fd99b;--text-error:#f28b82;
+}
+:root[data-skin="minimal"] {--card-shadow:none;--card-shadow-hover:none;--radius-lg:6px;--radius-md:4px}
+:root[data-skin="minimal"] .live-panel-card{box-shadow:none}
+.lp-observation{margin:0 10px 6px;color:var(--text-secondary);font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+.lp-observation-route{color:var(--text-muted)}
+.lp-observation-error{color:var(--text-error);max-height:90px;overflow:auto;white-space:pre-wrap;user-select:text}
+.lp-observation-error:empty{display:none}
+.lp-rid-badge[data-stage="thinking"]{color:#9367c6;border-color:currentColor}
+.lp-rid-badge[data-stage="tool"]{color:var(--dot-restarting);border-color:currentColor}
+.lp-rid-badge[data-stage="waiting"]{color:var(--text-secondary);border-color:var(--hairline)}
+.lp-rid-badge[data-stage="error"]{color:var(--text-error);border-color:currentColor}
+.lp-observer-connection{position:absolute;left:12px;top:6px;right:30px;font-size:10px;color:var(--text-error);pointer-events:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

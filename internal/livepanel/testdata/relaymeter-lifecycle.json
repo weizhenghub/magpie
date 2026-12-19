@@ -1,0 +1,245 @@
+{
+  "source": "RelayMeter/src/relay/panel_pool.py",
+  "frames": [
+    {
+      "op": {
+        "kind": "idle"
+      },
+      "visible": true,
+      "expanded": false,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": []
+    },
+    {
+      "op": {
+        "kind": "request",
+        "id": "a"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a"
+      ]
+    },
+    {
+      "op": {
+        "kind": "ball"
+      },
+      "visible": true,
+      "expanded": false,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": false,
+      "rids": [
+        "a"
+      ]
+    },
+    {
+      "op": {
+        "kind": "request",
+        "id": "b"
+      },
+      "visible": true,
+      "expanded": false,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": false,
+      "rids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "op": {
+        "kind": "ball"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "op": {
+        "kind": "close"
+      },
+      "visible": true,
+      "expanded": false,
+      "allHidden": false,
+      "manuallyHidden": true,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "op": {
+        "kind": "delta",
+        "id": "a"
+      },
+      "visible": true,
+      "expanded": false,
+      "allHidden": false,
+      "manuallyHidden": true,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "op": {
+        "kind": "request",
+        "id": "c"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "op": {
+        "kind": "toggle"
+      },
+      "visible": false,
+      "expanded": true,
+      "allHidden": true,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "op": {
+        "kind": "request",
+        "id": "d"
+      },
+      "visible": false,
+      "expanded": true,
+      "allHidden": true,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "op": {
+        "kind": "toggle"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "op": {
+        "kind": "done",
+        "id": "a"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "op": {
+        "kind": "done",
+        "id": "b"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "op": {
+        "kind": "done",
+        "id": "c"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "op": {
+        "kind": "done",
+        "id": "d"
+      },
+      "visible": true,
+      "expanded": true,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "op": {
+        "kind": "advance",
+        "seconds": 5
+      },
+      "visible": true,
+      "expanded": false,
+      "allHidden": false,
+      "manuallyHidden": false,
+      "showOnStream": true,
+      "rids": []
+    }
+  ]
+}

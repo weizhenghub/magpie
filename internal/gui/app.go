@@ -419,6 +419,18 @@ func Run(version string, showMain bool, link string) error {
 	quietMinimised.Store(quiet && showMain && minimised)
 	// before the first webview, which opens WebKit's data where programName says
 	keepWebData()
+	// The relay sidebar is opt-in and Windows-only for now. A failure to
+	// start it must not keep the gateway and the rest of the GUI down.
+	var live *desktopLivePanel
+	if runtime.GOOS == "windows" {
+		p, liveErr := startDesktopLivePanel()
+		if liveErr != nil {
+			log.Println("live sidebar:", liveErr)
+		} else {
+			live = p
+			defer live.close()
+		}
+	}
 	go func() {
 		if err := registerScheme(); err != nil {
 			log.Println("magpie:// links:", err)
@@ -450,6 +462,9 @@ func Run(version string, showMain bool, link string) error {
 		gw = startBackend()
 		go rewireAgentsOnStart()
 		handler = Handler(h, gw)
+	}
+	if live != nil {
+		handler = live.wrap(handler)
 	}
 	// Linux: the magpie before holds the app's D-Bus name until it quits,
 	// once it has finished its requests; this one serves the gateway
@@ -565,6 +580,9 @@ func Run(version string, showMain bool, link string) error {
 	// WebContent process (~69 MB) isn't kept until then.
 	if !mainOnFirstOpen(runtime.GOOS, showMain) {
 		h.main = h.makeMain("/?" + theme)
+	}
+	if live != nil {
+		live.attach(h)
 	}
 	onFonts = h.fontsChanged
 

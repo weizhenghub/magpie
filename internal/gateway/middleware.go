@@ -23,6 +23,8 @@ import (
 // search and vision stand-ins) go without them, as their replies are
 // magpie's to read.
 func (s *Server) serveAgent(w http.ResponseWriter, r *http.Request, from provider.Protocol, body []byte) {
+	w, r, liveDone := observeLive(w, r, from, body)
+	defer liveDone()
 	withGatewaySession(w, r)
 	// what came in, for the agent's request kept as it came: changed
 	// below (a hook, a middleware, a held conversation), it goes as
@@ -114,6 +116,9 @@ type mwRuns struct {
 // onProvider) made of it for that provider. Each try starts from the body
 // it is given, so a change for one provider never reaches another's.
 func triedOn(ctx context.Context, p provider.Provider, model string, body []byte) []byte {
+	if o := liveOf(ctx); o != nil {
+		o.tried(p, model)
+	}
 	runs, _ := ctx.Value(triedKey{}).(mwRuns)
 	if len(runs.tried) == 0 {
 		return body

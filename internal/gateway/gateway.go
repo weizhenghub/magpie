@@ -874,7 +874,7 @@ func New() *Server {
 		// (netproxy.HTTP1, which provider/codex_http1.go sets); a vendor's
 		// redirect is followed to its own origin only, so its key goes
 		// nowhere else (provider.KeepsCredentials)
-		client:        &http.Client{Transport: rpmTransport{upstreamTransport()}, CheckRedirect: provider.KeepsCredentials},
+		client:        &http.Client{Transport: liveTransport{rpmTransport{upstreamTransport()}}, CheckRedirect: provider.KeepsCredentials},
 		unfit:         make(map[string]bool),
 		unfitUntil:    make(map[string]time.Time),
 		voidRooms:     make(map[string]int),
@@ -8977,9 +8977,13 @@ func (s *Server) forwardOnce(ctx context.Context, p provider.Provider, to provid
 		}
 		sentUp(ctx, n, len(body))
 		res, err := p.Do(s.client, r)
+		observeLiveUpstream(ctx, string(to), res)
 		return gotDown(ctx, res), err
 	}
 	res, err := p.Do(s.client, saidBody(p, req, body))
+	// wrap a plugin/provider response before the byte counter so the observer
+	// and the counter both read the original body once, never one another.
+	observeLiveUpstream(ctx, string(to), res)
 	// what comes back is counted as it is read, as what went is (#4456)
 	res = gotDown(ctx, res)
 	if dict != nil {
